@@ -69,8 +69,11 @@ export default function Navigation() {
       className="site-navigation h-[60px] px-10 max-md:h-16 max-md:px-5"
     >
       {/* Left - Brand */}
-      <div
-        className="min-w-0 max-w-[72vw] truncate whitespace-nowrap"
+      <button
+        type="button"
+        onClick={() => scrollToSection(0)}
+        aria-label="Ir al inicio de God Force Gym"
+        className="-ml-2 min-h-11 min-w-11 max-w-[72vw] truncate whitespace-nowrap rounded-full px-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E0523F]"
         style={{
           fontFamily: "'Space Grotesk', sans-serif",
           fontWeight: 500,
@@ -78,10 +81,13 @@ export default function Navigation() {
           textTransform: "uppercase" as const,
           letterSpacing: "0.08em",
           color: "#F5F0EB",
+          background: "transparent",
+          border: "none",
+          cursor: "none",
         }}
       >
         GOD FORCE GYM
-      </div>
+      </button>
 
       {/* Center - Dot indicators (desktop) */}
       <div className="hidden md:flex items-center" style={{ gap: "12px" }}>

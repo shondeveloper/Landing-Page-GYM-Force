@@ -9,6 +9,8 @@ const plans = [
     name: "BÁSICO",
     price: "S/ 99",
     period: "/mes",
+    whatsappMessage:
+      "Hola, quisiera más información sobre el Plan Básico de God Force Gym.",
     features: [
       "Acceso libre a sala de musculación",
       "Horario limitado (6am–2pm)",
@@ -21,6 +23,8 @@ const plans = [
     name: "PRO",
     price: "S/ 199",
     period: "/mes",
+    whatsappMessage:
+      "Hola, estoy interesado/a en el Plan Pro de God Force Gym. Quisiera más información para inscribirme.",
     features: [
       "Acceso ilimitado 24/7",
       "Todas las clases grupales",
@@ -34,6 +38,8 @@ const plans = [
     name: "ELITE",
     price: "S/ 349",
     period: "/mes",
+    whatsappMessage:
+      "Hola, estoy interesado/a en el Plan Elite de God Force Gym. Quisiera más información sobre beneficios e inscripción.",
     features: [
       "Todo el plan PRO",
       "Entrenador personal dedicado",
@@ -44,6 +50,11 @@ const plans = [
     highlighted: false,
   },
 ];
+
+const whatsappNumber = "51903218587";
+
+const buildWhatsappUrl = (message: string) =>
+  `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
 export default function Planes() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -218,15 +229,29 @@ export default function Planes() {
                       alignItems: "flex-start",
                     }}
                   >
-                    <span style={{ color: "#E0523F", marginRight: "8px" }}>
-                      —
-                    </span>
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        width: "7px",
+                        height: "7px",
+                        borderRadius: "999px",
+                        background: "linear-gradient(135deg, #E0523F, #F5A091)",
+                        boxShadow: "0 0 14px rgba(224, 82, 63, 0.35)",
+                        flexShrink: 0,
+                        marginRight: "10px",
+                        marginTop: "8px",
+                      }}
+                    ></span>
                     {feature}
                   </li>
                 ))}
               </ul>
 
-              <button
+              <a
+                href={buildWhatsappUrl(plan.whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Solicitar información por WhatsApp sobre el Plan ${plan.name.toLowerCase()}`}
                 style={{
                   display: "block",
                   width: "100%",
@@ -244,6 +269,8 @@ export default function Planes() {
                     : "rgba(255,255,255,0.05)",
                   cursor: "none",
                   transition: "all 0.3s ease",
+                  textAlign: "center",
+                  textDecoration: "none",
                 }}
                 className="min-h-12"
                 onMouseEnter={(e) => {
@@ -258,7 +285,7 @@ export default function Planes() {
                 }}
               >
                 Elegir Plan
-              </button>
+              </a>
             </div>
           ))}
         </div>
