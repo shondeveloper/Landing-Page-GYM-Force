@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useMemo, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -83,10 +83,6 @@ export default function Servicios() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const servicesMarquee = useMemo(() => [...services, ...services], []);
 
-  useEffect(() => {
-    return undefined;
-  }, []);
-
   return (
     <section
       id="servicios"
@@ -166,14 +162,7 @@ export default function Servicios() {
               <div
                 className="service-card__overlay"
                 aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    background:
-                      "linear-gradient(135deg, rgba(0,0,0,0.14) 0%, transparent 52%, rgba(0,0,0,0.18) 100%)",
-                    zIndex: 0,
-                  }}
-                />
+              />
               <div className="relative z-[1] h-full flex flex-col justify-between min-w-0">
                 <div className="flex items-start gap-3">
                   <div

@@ -126,41 +126,49 @@ export default function Planes() {
               }}
               style={{
                 background: plan.highlighted
-                  ? "linear-gradient(180deg, rgba(38, 24, 20, 0.98), rgba(12, 10, 9, 0.98))"
+                  ? "radial-gradient(circle at 50% 0%, rgba(224,82,63,0.38), transparent 34%), linear-gradient(180deg, rgba(55, 24, 18, 1), rgba(14, 10, 9, 1))"
                   : "linear-gradient(180deg, rgba(17, 14, 13, 0.98), rgba(10, 9, 8, 0.96))",
                 backdropFilter: "blur(10px)",
                 border: plan.highlighted
-                  ? "1px solid #E0523F"
+                  ? "1.5px solid #E0523F"
                   : "1px solid rgba(255, 255, 255, 0.18)",
                 borderRadius: "8px",
                 position: "relative",
                 boxShadow: plan.highlighted
-                  ? "0 30px 90px rgba(224, 82, 63, 0.16), 0 24px 80px rgba(0, 0, 0, 0.42)"
+                  ? "0 0 0 1px rgba(224,82,63,0.22), 0 34px 100px rgba(224, 82, 63, 0.24), 0 28px 90px rgba(0, 0, 0, 0.52)"
                   : "0 24px 80px rgba(0, 0, 0, 0.38)",
               }}
-              className="flex h-full w-full flex-col p-6 sm:p-7 lg:p-10 xl:p-12"
+              className={
+                plan.highlighted
+                  ? "plan-card plan-card--pro flex h-full w-full flex-col p-6 sm:p-7 lg:p-10 xl:p-12"
+                  : "plan-card flex h-full w-full flex-col p-6 sm:p-7 lg:p-10 xl:p-12"
+              }
             >
               {plan.highlighted && (
-                <div
-                  style={{
-                    position: "absolute",
-                    top: "-12px",
-                    left: "50%",
-                    transform: "translateX(-50%)",
-                    background: "#E0523F",
-                    color: "#0A0908",
-                    fontFamily: "'Space Grotesk', sans-serif",
-                    fontSize: "10px",
-                    fontWeight: 500,
-                    textTransform: "uppercase" as const,
-                    letterSpacing: "0.08em",
-                    padding: "4px 16px",
-                    borderRadius: "100px",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  MÁS POPULAR
-                </div>
+                <>
+                  <div
+                    style={{
+                      position: "absolute",
+                      top: "-12px",
+                      left: "50%",
+                      transform: "translateX(-50%)",
+                      background: "#E0523F",
+                      color: "#0A0908",
+                      fontFamily: "'Space Grotesk', sans-serif",
+                      fontSize: "10px",
+                      fontWeight: 700,
+                      textTransform: "uppercase" as const,
+                      letterSpacing: "0.08em",
+                      padding: "5px 18px",
+                      borderRadius: "100px",
+                      whiteSpace: "nowrap",
+                      boxShadow: "0 12px 30px rgba(224,82,63,0.35)",
+                    }}
+                  >
+                    MÁS POPULAR
+                  </div>
+                  <div className="plan-pro-pulse" aria-hidden="true" />
+                </>
               )}
 
               <p
@@ -265,18 +273,25 @@ export default function Planes() {
                   fontWeight: 500,
                   color: "#F5F0EB",
                   background: plan.highlighted
-                    ? "rgba(224,82,63,0.16)"
+                    ? "linear-gradient(135deg, #E0523F, #F47B62)"
                     : "rgba(255,255,255,0.05)",
                   cursor: "none",
                   transition: "all 0.3s ease",
                   textAlign: "center",
                   textDecoration: "none",
+                  boxShadow: plan.highlighted
+                    ? "0 16px 42px rgba(224,82,63,0.28)"
+                    : "none",
                 }}
-                className="min-h-12"
+                className={
+                  plan.highlighted
+                    ? "plan-cta plan-cta--pro min-h-12"
+                    : "plan-cta min-h-12"
+                }
                 onMouseEnter={(e) => {
                   const el = e.currentTarget;
                   el.style.borderColor = "#E0523F";
-                  el.style.color = "#E0523F";
+                  el.style.color = plan.highlighted ? "#0A0908" : "#E0523F";
                 }}
                 onMouseLeave={(e) => {
                   const el = e.currentTarget;
