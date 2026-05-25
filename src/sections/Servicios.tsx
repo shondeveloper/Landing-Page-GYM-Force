@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -16,7 +16,7 @@ const services = [
         />
       </svg>
     ),
-    name: "Musculación",
+    name: "Musculación & Box",
     videoSrc: "/videos/video5.mp4",
     description:
       "Sala completa con peso libre, máquinas de última generación y zonas de entrenamiento funcional.",
@@ -38,7 +38,7 @@ const services = [
         />
       </svg>
     ),
-    name: "Cardio & HIIT",
+    name: "Cardio & Baile",
     videoSrc: "/videos/video2.mp4",
     description:
       "Bicicletas, elípticas, cintas de correr y clases grupales de alta intensidad.",
@@ -81,34 +81,10 @@ const services = [
 
 export default function Servicios() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<HTMLDivElement[]>([]);
+  const servicesMarquee = useMemo(() => [...services, ...services], []);
 
   useEffect(() => {
-    if (!sectionRef.current) return;
-
-    const cards = cardsRef.current.filter(Boolean);
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        cards,
-        { y: 60, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          ease: "power3.out",
-          stagger: 0.12,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 75%",
-            toggleActions: "play none none none",
-          },
-        },
-      );
-    }, sectionRef);
-
-    return () => {
-      ctx.revert();
-    };
+    return undefined;
   }, []);
 
   return (
@@ -123,42 +99,44 @@ export default function Servicios() {
     >
       <div
         className="readability-content"
-        style={{ maxWidth: "1200px", margin: "0 auto" }}
+        style={{
+          maxWidth: "100%",
+          margin: "0 auto",
+          paddingLeft: 0,
+          paddingRight: 0,
+        }}
       >
-        <p
+        <div
           style={{
-            fontFamily: "'Space Grotesk', sans-serif",
-            fontWeight: 500,
-            fontSize: "12px",
-            textTransform: "uppercase" as const,
-            letterSpacing: "0.08em",
-            color: "#8A7E76",
-            marginBottom: "48px",
-            textAlign: "center",
+            maxWidth: "1200px",
+            margin: "0 auto",
+            paddingLeft: "var(--px-5)",
+            paddingRight: "var(--px-5)",
           }}
         >
-          Nuestros Servicios
-        </p>
+          <p
+            style={{
+              fontFamily: "'Space Grotesk', sans-serif",
+              fontWeight: 500,
+              fontSize: "12px",
+              textTransform: "uppercase" as const,
+              letterSpacing: "0.08em",
+              color: "#E0523F",
+              marginBottom: "48px",
+              textAlign: "center",
+            }}
+          >
+            Nuestros Servicios
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6">
-          {services.map((service, i) => (
-            <div
-              key={i}
-              ref={(el) => {
-                if (el) cardsRef.current[i] = el;
-              }}
-              style={{
-                position: "relative",
-                overflow: "hidden",
-                background:
-                  "radial-gradient(circle at 20% 10%, rgba(224,82,63,0.22), transparent 34%), linear-gradient(180deg, rgba(14, 12, 11, 0.95), rgba(10, 9, 8, 0.9))",
-                backdropFilter: "blur(16px)",
-                border: "1px solid rgba(255, 255, 255, 0.18)",
-                borderRadius: "8px",
-                boxShadow: "0 22px 70px rgba(0, 0, 0, 0.34)",
-              }}
-              className="service-card min-h-[250px] w-full p-6 sm:min-h-[300px] sm:p-7 lg:min-h-[280px] lg:p-12"
-            >
+        <div
+          className="services-carousel"
+          aria-label="Carrusel automático de servicios"
+        >
+          <div className="services-carousel__track">
+            {servicesMarquee.map((service, i) => (
+              <article key={`${service.name}-${i}`} className="service-card-item">
               {service.videoSrc ? (
                 <video
                   aria-hidden="true"
@@ -171,44 +149,77 @@ export default function Servicios() {
                   onError={(event) => {
                     event.currentTarget.style.display = "none";
                   }}
+                  style={{
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    opacity: 0.25,
+                    zIndex: 0,
+                  }}
                 >
                   <source src={service.videoSrc} type="video/mp4" />
                 </video>
-              ) : (
-                <div className="service-card__fallback" aria-hidden="true" />
-              )}
-              <div className="service-card__overlay" aria-hidden="true" />
-              <div className="relative z-[1] min-w-0">
-                <div className="mb-5 sm:mb-6">{service.icon}</div>
-                <h3
+              ) : null}
+              <div
+                className="service-card__overlay"
+                aria-hidden="true"
                   style={{
-                    fontFamily: "'Space Grotesk', sans-serif",
-                    fontWeight: 400,
-                    fontSize: "clamp(24px, 6.5vw, 28px)",
-                    lineHeight: 1.12,
-                    color: "#F5F0EB",
-                    marginBottom: "12px",
-                    overflowWrap: "normal",
-                    wordBreak: "normal",
+                    position: "absolute",
+                    inset: 0,
+                    background:
+                      "linear-gradient(135deg, rgba(0,0,0,0.14) 0%, transparent 52%, rgba(0,0,0,0.18) 100%)",
+                    zIndex: 0,
                   }}
-                >
-                  {service.name}
-                </h3>
+                />
+              <div className="relative z-[1] h-full flex flex-col justify-between min-w-0">
+                <div className="flex items-start gap-3">
+                  <div
+                    style={{
+                      padding: "8px",
+                      borderRadius: "8px",
+                      background: "rgba(224, 82, 63, 0.2)",
+                      width: "fit-content",
+                      flexShrink: 0,
+                      transition: "all 0.3s ease",
+                    }}
+                  >
+                    {service.icon}
+                  </div>
+                  <h3
+                    style={{
+                      fontFamily: "'Space Grotesk', sans-serif",
+                      fontWeight: 600,
+                      fontSize: "clamp(16px, 4vw, 20px)",
+                      lineHeight: 1.2,
+                      color: "#F5F0EB",
+                      overflowWrap: "normal",
+                      wordBreak: "normal",
+                      textAlign: "left",
+                    }}
+                  >
+                    {service.name}
+                  </h3>
+                </div>
                 <p
                   style={{
                     fontFamily: "'Space Grotesk', sans-serif",
                     fontWeight: 400,
-                    fontSize: "clamp(15px, 4vw, 16px)",
-                    lineHeight: 1.6,
+                    fontSize: "13px",
+                    lineHeight: 1.5,
                     color: "#C9BFB7",
                     overflowWrap: "break-word",
+                    marginTop: "auto",
                   }}
                 >
                   {service.description}
                 </p>
               </div>
-            </div>
-          ))}
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

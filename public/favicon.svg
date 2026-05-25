@@ -1,8 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
   <title id="title">God Force Gym favicon</title>
-  <desc id="desc">Logo simple con letras GF sobre fondo oscuro y acento rojo.</desc>
-  <rect width="64" height="64" rx="14" fill="#0A0908" />
-  <path d="M10 48 32 8l22 40H42l-10-19-10 19H10Z" fill="#E0523F" opacity="0.95" />
-  <circle cx="32" cy="32" r="21" fill="none" stroke="#F5F0EB" stroke-opacity="0.18" stroke-width="2" />
-  <text x="32" y="39" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" letter-spacing="-1" fill="#F5F0EB">GF</text>
+  <desc id="desc">Insignia moderna de gimnasio con mancuerna, rayo y letras GF en rojo, blanco y negro.</desc>
+  <defs>
+    <linearGradient id="bg" x1="10" y1="6" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#191312" />
+      <stop offset="0.52" stop-color="#0A0908" />
+      <stop offset="1" stop-color="#2A0E0B" />
+    </linearGradient>
+    <linearGradient id="accent" x1="16" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF735F" />
+      <stop offset="1" stop-color="#E0523F" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)" />
+  <path d="M17 14h30l7 12-22 28L10 26l7-12Z" fill="none" stroke="#F5F0EB" stroke-opacity="0.18" stroke-width="2" />
+  <path d="M23 23h18" stroke="url(#accent)" stroke-width="5" stroke-linecap="round" />
+  <path d="M14 20v12M19 18v16M45 18v16M50 20v12" stroke="#F5F0EB" stroke-width="4" stroke-linecap="round" />
+  <path d="M35 12 24 33h8l-3 19 12-24h-8l2-16Z" fill="url(#accent)" />
+  <text x="32" y="46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="900" letter-spacing="-0.8" fill="#F5F0EB">GF</text>
 </svg>

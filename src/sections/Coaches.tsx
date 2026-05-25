@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
@@ -8,28 +8,91 @@ gsap.registerPlugin(ScrollTrigger);
 const reviews = [
   {
     name: "Lilian Rebeca Barrios Aguiar",
-    initials: "LR",
-    date: "Hace un año",
+    initials: "LB",
+    avatarSrc: "/images/Lilian.png",
+    date: "hace 1 año",
     text: "Excelente atención, 100% recomendado, Con una excelente entrenadora.",
-  },
-  {
-    name: "Llorela Vásquez Julian",
-    initials: "LV",
-    date: "Hace dos meses",
-    text: "100% recomendado, muy buena la enseñanza, la instructora bien capacitada, lo mejor 💪👌...",
   },
   {
     name: "Tania Alba",
     initials: "TA",
-    date: "Hace 6 meses",
+    avatarSrc: "/images/Tania.png",
+    date: "hace 6 meses",
     text: "Super recomendado",
   },
+  {
+    name: "Llorela Vásquez Julian",
+    initials: "LV",
+    avatarSrc: "/images/Llorela.png",
+    date: "hace 1 año",
+    text: "100% recomendado, muy buena la enseñanza, la instructora bien capacitada, lo mejor 👍👌",
+  },
+  {
+    name: "Carlos Juan Mendoza Centurión",
+    initials: "CM",
+    avatarSrc: "/images/Carlos.png",
+    date: "hace 1 año",
+    text: "Calificación de 5 estrellas en Google Maps.",
+  },
+  {
+    name: "ELI PALACIOS",
+    initials: "EP",
+    avatarSrc: "/images/Eli.png",
+    date: "hace 1 año",
+    text: "Calificación de 5 estrellas en Google Maps.",
+  },
+  {
+    name: "leonardo ayllon",
+    initials: "LA",
+    avatarSrc: "/images/Leonardo.png",
+    date: "hace 1 año",
+    text: "Calificación de 5 estrellas en Google Maps.",
+  },
+  {
+    name: "Carolina patricia Alejos aguirre",
+    initials: "CA",
+    avatarSrc: "/images/Carolina.png",
+    date: "hace 1 año",
+    text: "Calificación de 5 estrellas en Google Maps.",
+  },
 ];
+
+function ReviewAvatar({
+  name,
+  initials,
+  avatarSrc,
+}: {
+  name: string;
+  initials: string;
+  avatarSrc: string;
+}) {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  return (
+    <div className="review-card__avatar" aria-hidden={imageFailed}>
+      {imageFailed ? (
+        <span>{initials}</span>
+      ) : (
+        <img
+          src={avatarSrc}
+          alt={`Foto de perfil de ${name}`}
+          width={58}
+          height={58}
+          loading="lazy"
+          decoding="async"
+          onError={() => setImageFailed(true)}
+        />
+      )}
+    </div>
+  );
+}
 
 export default function Coaches() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const [activeReview, setActiveReview] = useState(0);
+  const activeItem = reviews[activeReview];
+  const marqueeReviews = useMemo(() => [...reviews, ...reviews], []);
 
   useEffect(() => {
     if (!sectionRef.current || !contentRef.current) return;
@@ -73,10 +136,7 @@ export default function Coaches() {
     <section
       id="coaches"
       ref={sectionRef}
-      style={{
-        position: "relative",
-        zIndex: 2,
-      }}
+      style={{ position: "relative", zIndex: 2 }}
       className="readability-section readability-section--soft px-5 py-20 sm:px-6 lg:px-10 lg:py-40"
     >
       <div
@@ -121,244 +181,157 @@ export default function Coaches() {
             fontSize: "22px",
             lineHeight: 1.3,
             color: "#C9BFB7",
-            maxWidth: "620px",
-            margin: "24px auto 56px",
+            maxWidth: "660px",
+            margin: "24px auto 48px",
             textAlign: "center",
           }}
         >
-          Opiniones de alumnas que ya entrenan con God Force Gym en Nuevo
-          Chimbote.
+          Opiniones reales de Google Maps de personas que ya recomiendan God
+          Force Gym en Nuevo Chimbote.
         </p>
 
-        <div
-          style={{
-            position: "relative",
-            overflow: "hidden",
-          }}
-          className="-mx-1 sm:mx-0"
-        >
-          <div
-            style={{
-              display: "flex",
-              transform: `translateX(-${activeReview * 100}%)`,
-              transition: "transform 0.45s ease",
-            }}
-          >
-            {reviews.map((review) => (
-              <article
-                key={review.name}
-                style={{
-                  minWidth: "100%",
-                  padding: "0 4px",
-                }}
-              >
-                <div
-                  style={{
-                    maxWidth: "760px",
-                    margin: "0 auto",
-                    border: "1px solid rgba(255,255,255,0.12)",
-                    borderRadius: "24px",
-                    background:
-                      "linear-gradient(135deg, rgba(13,11,10,0.97), rgba(34,20,16,0.95))",
-                    backdropFilter: "blur(16px)",
-                    boxShadow: "0 28px 90px rgba(0,0,0,0.46)",
-                  }}
-                  className="min-h-[300px] p-5 sm:p-8 lg:min-h-[320px] lg:p-10"
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      gap: "24px",
-                      alignItems: "flex-start",
-                    }}
-                    className="max-sm:flex-col max-sm:gap-4"
-                  >
-                    <div
-                      style={{
-                        display: "flex",
-                        gap: "16px",
-                        alignItems: "center",
-                      }}
-                    >
-                      <div
-                        style={{
-                          width: "56px",
-                          height: "56px",
-                          borderRadius: "50%",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          background: "#E0523F",
-                          color: "#0A0908",
-                          fontFamily: "'Space Grotesk', sans-serif",
-                          fontWeight: 700,
-                          letterSpacing: "-0.03em",
-                        }}
-                      >
-                        {review.initials}
-                      </div>
-                      <div>
-                        <h3
-                          style={{
-                            fontFamily: "'Space Grotesk', sans-serif",
-                            fontWeight: 600,
-                            fontSize: "clamp(17px, 5vw, 20px)",
-                            lineHeight: 1.2,
-                            color: "#F5F0EB",
-                            margin: 0,
-                            overflowWrap: "break-word",
-                          }}
-                        >
-                          {review.name}
-                        </h3>
-                        <p
-                          style={{
-                            fontFamily: "'Space Mono', monospace",
-                            fontSize: "12px",
-                            color: "#C9BFB7",
-                            marginTop: "4px",
-                          }}
-                        >
-                          1 opinión · {review.date}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "8px",
-                        border: "1px solid rgba(224,82,63,0.35)",
-                        borderRadius: "999px",
-                        background: "rgba(224,82,63,0.12)",
-                        padding: "8px 12px",
-                        color: "#F5F0EB",
-                        fontFamily: "'Space Mono', monospace",
-                        fontSize: "12px",
-                        whiteSpace: "nowrap",
-                      }}
-                      className="max-sm:self-start"
-                    >
-                      Reseña verificada
-                    </div>
-                  </div>
-
-                  <div
-                    style={{
-                      display: "flex",
-                      gap: "4px",
-                      marginTop: "28px",
-                      color: "#F7B731",
-                    }}
-                  >
-                    {Array.from({ length: 5 }).map((_, index) => (
-                      <Star
-                        key={index}
-                        size={20}
-                        fill="currentColor"
-                        strokeWidth={0}
-                      />
-                    ))}
-                  </div>
-
-                  <Quote
-                    size={36}
-                    color="#E0523F"
-                    style={{ marginTop: "22px", opacity: 0.9 }}
-                  />
-
-                  <p
-                    style={{
-                      fontFamily: "'Space Grotesk', sans-serif",
-                      fontWeight: 400,
-                      fontSize: "clamp(20px, 6vw, 34px)",
-                      lineHeight: 1.25,
-                      color: "#F5F0EB",
-                      margin: "16px 0 0",
-                    }}
-                  >
-                    “{review.text}”
+        <div className="review-feature-grid">
+          <article className="review-card review-card--featured">
+            <div className="review-card__topline">
+              <div className="review-card__person">
+                <ReviewAvatar
+                  name={activeItem.name}
+                  initials={activeItem.initials}
+                  avatarSrc={activeItem.avatarSrc}
+                />
+                <div className="min-w-0">
+                  <h3 className="review-card__name">{activeItem.name}</h3>
+                  <p className="review-card__meta">
+                    1 opinión · {activeItem.date}
                   </p>
                 </div>
-              </article>
-            ))}
-          </div>
+              </div>
 
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "16px",
-              marginTop: "24px",
-            }}
-          >
-            <button
-              type="button"
-              onClick={goToPrevious}
-              aria-label="Ver reseña anterior"
-              style={{
-                width: "44px",
-                height: "44px",
-                borderRadius: "50%",
-                border: "1px solid rgba(255,255,255,0.22)",
-                background: "rgba(10,9,8,0.82)",
-                color: "#F5F0EB",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                cursor: "none",
-              }}
-            >
-              <ChevronLeft size={20} />
-            </button>
+              <span className="review-card__verified">Google Maps</span>
+            </div>
 
-            <div style={{ display: "flex", gap: "8px" }}>
-              {reviews.map((review, index) => (
-                <button
-                  key={review.name}
-                  type="button"
-                  onClick={() => setActiveReview(index)}
-                  aria-label={`Ver reseña de ${review.name}`}
-                  style={{
-                    width: index === activeReview ? "28px" : "8px",
-                    height: "8px",
-                    borderRadius: "999px",
-                    border: "none",
-                    background:
-                      index === activeReview
-                        ? "#E0523F"
-                        : "rgba(255,255,255,0.25)",
-                    transition: "all 0.3s ease",
-                    cursor: "none",
-                  }}
+            <div className="review-card__stars" aria-label="5 de 5 estrellas">
+              {Array.from({ length: 5 }).map((_, index) => (
+                <Star
+                  key={index}
+                  size={20}
+                  fill="currentColor"
+                  strokeWidth={0}
                 />
               ))}
             </div>
 
-            <button
-              type="button"
-              onClick={goToNext}
-              aria-label="Ver siguiente reseña"
-              style={{
-                width: "44px",
-                height: "44px",
-                borderRadius: "50%",
-                border: "1px solid rgba(255,255,255,0.22)",
-                background: "rgba(10,9,8,0.82)",
-                color: "#F5F0EB",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                cursor: "none",
-              }}
-            >
-              <ChevronRight size={20} />
-            </button>
+            <Quote className="review-card__quote-icon" size={34} />
+            <p className="review-card__text">“{activeItem.text}”</p>
+
+            <div className="review-controls" aria-label="Controles de reseñas">
+              <button
+                type="button"
+                onClick={goToPrevious}
+                aria-label="Ver reseña anterior"
+                className="review-controls__button"
+              >
+                <ChevronLeft size={20} />
+              </button>
+
+              <div className="review-controls__dots">
+                {reviews.map((review, index) => (
+                  <button
+                    key={review.name}
+                    type="button"
+                    onClick={() => setActiveReview(index)}
+                    aria-label={`Ver reseña de ${review.name}`}
+                    aria-current={index === activeReview ? "true" : undefined}
+                    className={
+                      index === activeReview
+                        ? "review-controls__dot review-controls__dot--active"
+                        : "review-controls__dot"
+                    }
+                  />
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={goToNext}
+                aria-label="Ver siguiente reseña"
+                className="review-controls__button"
+              >
+                <ChevronRight size={20} />
+              </button>
+            </div>
+          </article>
+
+          <div className="review-summary-card">
+            <span className="review-summary-card__label">
+              Promedio mostrado
+            </span>
+            <strong>5.0</strong>
+            <div className="review-card__stars" aria-label="5 de 5 estrellas">
+              {Array.from({ length: 5 }).map((_, index) => (
+                <Star
+                  key={index}
+                  size={18}
+                  fill="currentColor"
+                  strokeWidth={0}
+                />
+              ))}
+            </div>
+            <p>
+              7 reseñas reales seleccionadas, con fotos disponibles en el
+              proyecto.
+            </p>
           </div>
         </div>
+
+        <div
+          className="reviews-marquee"
+          aria-label="Carrusel automático de reseñas reales"
+        >
+          <div className="reviews-marquee__track">
+            {marqueeReviews.map((review, index) => (
+              <article
+                key={`${review.name}-${index}`}
+                className="review-card review-card--compact"
+                tabIndex={0}
+              >
+                <div className="review-card__person">
+                  <ReviewAvatar
+                    name={review.name}
+                    initials={review.initials}
+                    avatarSrc={review.avatarSrc}
+                  />
+                  <div className="min-w-0">
+                    <h3 className="review-card__name">{review.name}</h3>
+                    <p className="review-card__meta">
+                      1 opinión · {review.date}
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  className="review-card__stars"
+                  aria-label="5 de 5 estrellas"
+                >
+                  {Array.from({ length: 5 }).map((_, starIndex) => (
+                    <Star
+                      key={starIndex}
+                      size={17}
+                      fill="currentColor"
+                      strokeWidth={0}
+                    />
+                  ))}
+                </div>
+
+                <p className="review-card__text review-card__text--compact">
+                  “{review.text}”
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        {/* No se implementa sincronización automática con Google Maps: desde un frontend estático requeriría Places API/API key expuesta o un backend seguro con restricciones. */}
       </div>
     </section>
   );

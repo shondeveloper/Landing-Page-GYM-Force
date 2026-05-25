@@ -72,7 +72,7 @@ export default function Hero() {
             textShadow: "0 2px 20px rgba(0,0,0,0.5)",
           }}
         >
-          Entrena fuerte en Nuevo Chimbote y conviértete en tu mejor versión.
+          Entrena con nosotros y conviértete en tu mejor versión.
           Disciplina, energía y resultados reales.
         </p>
 
@@ -110,7 +110,7 @@ export default function Hero() {
 
         {/* Social brand buttons */}
         <div
-          className="hero-anim max-md:justify-center"
+          className="hero-anim hero-social-links max-md:justify-center"
           style={{
             display: "flex",
             gap: "12px",
@@ -155,6 +155,7 @@ export default function Hero() {
             </a>
           ))}
         </div>
+        <div className="hero-mobile-dither-zone" aria-hidden="true" />
       </div>
     </section>
   );

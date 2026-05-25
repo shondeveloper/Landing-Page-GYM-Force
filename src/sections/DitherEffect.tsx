@@ -17,11 +17,12 @@ uniform sampler2D uTexture2;
 uniform float uTime;
 uniform float uProgress;
 uniform vec2 uResolution;
+uniform float uVisualAspect;
 uniform vec2 uMouse;
 
 void main() {
   vec2 uv = vUv - 0.5;
-  float aspect = uResolution.x / uResolution.y;
+  float aspect = uVisualAspect;
   vec2 aspectUv = uv;
   aspectUv.x *= aspect;
 
@@ -123,13 +124,28 @@ interface Touch {
 }
 
 const shouldDisableWebGL = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-  window.matchMedia("(hover: none), (pointer: coarse)").matches;
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const shouldUseMobileProfile = () =>
+  window.matchMedia("(max-width: 768px), (hover: none), (pointer: coarse)")
+    .matches;
 
 const getCappedDpr = () => {
   const width = window.innerWidth;
-  const maxDpr = width <= 768 ? 1 : width <= 1024 ? 1.15 : 1.5;
+  const maxDpr = width <= 768 ? 0.75 : width <= 1024 ? 1 : 1.5;
   return Math.min(maxDpr, window.devicePixelRatio || 1);
+};
+
+const getRenderSize = (dpr: number) => ({
+  width: Math.max(1, Math.floor(window.innerWidth * dpr)),
+  height: Math.max(1, Math.floor(window.innerHeight * dpr)),
+});
+
+const getVisualAspect = () => {
+  const viewportAspect = window.innerWidth / Math.max(1, window.innerHeight);
+  return shouldUseMobileProfile()
+    ? Math.max(viewportAspect, 1.1)
+    : viewportAspect;
 };
 
 export default function DitherEffect() {
@@ -147,12 +163,24 @@ export default function DitherEffect() {
       return;
     }
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: false,
-      powerPreference: "high-performance",
-    });
+    const isMobileProfile = shouldUseMobileProfile();
+    const targetFrameInterval = isMobileProfile ? 1000 / 30 : 0;
+
+    let renderer: THREE.WebGLRenderer;
+
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: false,
+        powerPreference: isMobileProfile ? "low-power" : "high-performance",
+      });
+    } catch {
+      canvas.style.display = "none";
+      return;
+    }
+
     let dpr = getCappedDpr();
+    let renderSize = getRenderSize(dpr);
     renderer.setPixelRatio(dpr);
     renderer.setSize(window.innerWidth, window.innerHeight);
 
@@ -167,8 +195,8 @@ export default function DitherEffect() {
 
     // FBO for pass 1
     const fbo = new THREE.WebGLRenderTarget(
-      window.innerWidth * dpr,
-      window.innerHeight * dpr,
+      renderSize.width,
+      renderSize.height,
       {
         type: THREE.HalfFloatType,
         minFilter: THREE.LinearFilter,
@@ -196,6 +224,7 @@ export default function DitherEffect() {
         uResolution: {
           value: new THREE.Vector2(window.innerWidth, window.innerHeight),
         },
+        uVisualAspect: { value: getVisualAspect() },
         uMouse: { value: new THREE.Vector2(-10, -10) },
       },
     });
@@ -265,10 +294,12 @@ export default function DitherEffect() {
       const w = window.innerWidth;
       const h = window.innerHeight;
       dpr = getCappedDpr();
+      renderSize = getRenderSize(dpr);
       renderer.setPixelRatio(dpr);
       renderer.setSize(w, h);
-      fbo.setSize(w * dpr, h * dpr);
+      fbo.setSize(renderSize.width, renderSize.height);
       ditherMaterial.uniforms.uResolution.value.set(w, h);
+      ditherMaterial.uniforms.uVisualAspect.value = getVisualAspect();
       postMaterial.uniforms.uResolution.value.set(w, h);
     };
     window.addEventListener("resize", handleResize);
@@ -277,6 +308,7 @@ export default function DitherEffect() {
     let animId = 0;
     let typeTimer = 0;
     let isRunning = false;
+    let lastRenderTime = 0;
 
     const scheduleTypeCycle = () => {
       window.clearTimeout(typeTimer);
@@ -296,6 +328,17 @@ export default function DitherEffect() {
       }
 
       const time = performance.now();
+
+      if (
+        targetFrameInterval > 0 &&
+        lastRenderTime > 0 &&
+        time - lastRenderTime < targetFrameInterval
+      ) {
+        animId = requestAnimationFrame(animate);
+        return;
+      }
+
+      lastRenderTime = time;
 
       // Update touches
       const touches = touchesRef.current;
@@ -385,6 +428,7 @@ export default function DitherEffect() {
   return (
     <canvas
       ref={canvasRef}
+      className="dither-canvas"
       style={{
         position: "fixed",
         top: 0,
